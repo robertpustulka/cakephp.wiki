@@ -70,7 +70,11 @@ interface InputInterface
 {
     public function getOption(string $key, $default = null);
 
+    public function getAllOptions(): array;
+
     public function getData(string $key, $default = null);
+
+    public function getAllData(): array;
 }
 ```
 
