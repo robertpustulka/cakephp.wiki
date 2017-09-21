@@ -8,6 +8,8 @@ This is a proposition for CakePHP Input/Output abstraction for Web and CLI envir
 
 CakePHP does not provide a common pattern for business logic reusability (such as Laravel Command Bus). The business code is usually coupled to the controllers and/or shell commands which also act as a communication layer for Web/CLI. There are PHP libraries that help to seperate business logic into reusable classes (command pattern implementations such as [Tactician](https://github.com/thephpleague/tactician)) that can be integrated into CakePHP, but the framework itself does not provide the tools that would make this integration easier. The abstraction of the IO layer could help implement business classes that would work both in CLI and Web.
 
+I propose to seperate communication/IO layer into Input and Output.
+
 Example:
 
 ```php
@@ -59,8 +61,40 @@ class LogicController extends Controller
 
 ## Input
 
-[TODO]
+This is a proposition of `InputInterface`:
+
+```php
+interface InputInterface
+{
+    public function getOption(string $key);
+
+    public function getData(string $key);
+}
+
+
 
 ## Output
 
-This is a p
+This is a proposition of `OutputInterface`:
+
+```php
+interface OutputInterface
+{
+    const INFO = 1;
+    const SUCCESS = 2;
+    const ERROR = 3;
+
+    public function message(string $message, int $type = self::INFO);
+
+    public function success(string $message);
+
+    public function error(string $message);
+}
+
+### Implementation:
+
+In CLI the interface can be implemented by `ConsoleIO` class for pre 3.6 Shells and a new `ConsoleInput` class for +3.6 Commands.
+
+In Web the interface can be implemented by `FlashComponent`.
+
+Both the `ConsoleIO` and `FlashComponent` currently have methods with similar repsonsibility, so the implementation should be straightforward.
