@@ -64,7 +64,7 @@ class LogicController extends Controller
 This is a proposition for `InputInterface`:
 
 ```php
-namespace use Cake\Core;
+namespace Cake\Core;
 
 interface InputInterface
 {
@@ -87,7 +87,7 @@ In Web the new `InputComponent` can be introduced with wrappers for request meth
 This is a proposition for `OutputInterface`:
 
 ```php
-namespace use Cake\Core;
+namespace Cake\Core;
 
 interface OutputInterface
 {
