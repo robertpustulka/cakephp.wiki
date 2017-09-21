@@ -97,6 +97,7 @@ interface OutputInterface
 
     public function error(string $message);
 }
+```
 
 ### Implementation:
 
