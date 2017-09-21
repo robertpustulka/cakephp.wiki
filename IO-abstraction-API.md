@@ -61,7 +61,7 @@ class LogicController extends Controller
 
 ## Input
 
-This is a proposition of `InputInterface`:
+This is a proposition for `InputInterface`:
 
 ```php
 interface InputInterface
@@ -82,7 +82,7 @@ In Web the new `InputComponent` can be introduced with wrappers for request meth
 
 ## Output
 
-This is a proposition of `OutputInterface`:
+This is a proposition for `OutputInterface`:
 
 ```php
 interface OutputInterface
