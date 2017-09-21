@@ -19,11 +19,17 @@ class LogicHandler
 {
     public function _invoke(InputInterface $input, OutputInterface $output)
     {
-        ...
+        $data = $input->getData('key');
+        //process data
+        if ($ok) {
+            $output->success('All good');
+        } else {
+            $output->error('Something went wrong');
+        }
     }
 }
 
-//command
+//3.6 command class
 class LogicCommand extends Command
 {
 
@@ -37,13 +43,24 @@ class LogicCommand extends Command
 //controller
 class LogicController extends Controller
 {
+    public function initialize()
+    {
+        $this->loadComponent('Input'); //implements InputInterface
+        $this->loadComponent('Flash'); //implements OutputInterface
+    }
+
     public function execute()
     {
         $handler = new LogicHandler();
-        $handler($this->request, $this->Flash);
+        $handler($this->Input, $this->Flash);
     }
 }
 ```
 
+## Input
+
+[TODO]
+
 ## Output
 
+This is a p
