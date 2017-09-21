@@ -13,8 +13,8 @@ I propose to seperate communication/IO layer into Input and Output.
 Example:
 
 ```php
-use Cake\IO\InputInterface;
-use Cake\IO\OutputInterface;
+use Cake\Core\InputInterface;
+use Cake\Core\OutputInterface;
 
 //business logic
 class LogicHandler
