@@ -66,12 +66,19 @@ This is a proposition of `InputInterface`:
 ```php
 interface InputInterface
 {
-    public function getOption(string $key);
+    public function getOption(string $key, $default = null);
 
-    public function getData(string $key);
+    public function getData(string $key, $default = null);
 }
+```
 
+### Implementation
 
+In pre 3.6 Shells the interface can be implemented by `ConsoleIO` class. `getOption()` method could translate to arguments and named parameters and `getData()` method could be implemented using a wrapper for `ConsoleIO::in()`.
+
+In 3.6 Commands the new `ConsoleInput` class would implement the interface.
+
+In Web the new `InputComponent` can be introduced with wrappers for request methods that would implement the interface. `getOption()` method could retrieve options from PSR-7 Uri query and `getData()` method would proxy to the request data.
 
 ## Output
 
