@@ -64,6 +64,8 @@ class LogicController extends Controller
 This is a proposition for `InputInterface`:
 
 ```php
+namespace use Cake\Core;
+
 interface InputInterface
 {
     public function getOption(string $key, $default = null);
@@ -85,6 +87,8 @@ In Web the new `InputComponent` can be introduced with wrappers for request meth
 This is a proposition for `OutputInterface`:
 
 ```php
+namespace use Cake\Core;
+
 interface OutputInterface
 {
     const INFO = 1;
