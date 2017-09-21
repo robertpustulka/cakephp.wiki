@@ -78,7 +78,7 @@ In pre 3.6 Shells the interface can be implemented by `ConsoleIO` class. `getOpt
 
 In 3.6 Commands the new `ConsoleInput` class would implement the interface.
 
-In Web the new `InputComponent` can be introduced with wrappers for request methods that would implement the interface. `getOption()` method could retrieve options from PSR-7 Uri query and `getData()` method would proxy to the request data.
+In Web the new `InputComponent` can be introduced with wrappers for request methods that would implement the interface. `getOption()` method could retrieve options from request url query and `getData()` method would proxy to the request data.
 
 ## Output
 
